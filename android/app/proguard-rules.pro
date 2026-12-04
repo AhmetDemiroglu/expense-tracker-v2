@@ -14,8 +14,16 @@
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepattributes SourceFile,LineNumberTable
 
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
-#-renamesourcefileattribute SourceFile
+-renamesourcefileattribute SourceFile
+
+# @capacitor-firebase/authentication isteğe bağlı sağlayıcıları derleme sırasında tanır (compileOnly).
+# Facebook girişi kullanılmıyor (capacitor.config.json providers: google.com, apple.com), SDK pakette yok.
+# İşleyici yalnız yapılandırılan sağlayıcı için oluşturulur; R8'in eksik sınıf hatası bu yüzden susturulur.
+-dontwarn com.facebook.CallbackManager$Factory
+-dontwarn com.facebook.CallbackManager
+-dontwarn com.facebook.FacebookCallback
+-dontwarn com.facebook.login.LoginManager

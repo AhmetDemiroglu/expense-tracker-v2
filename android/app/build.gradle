@@ -18,10 +18,13 @@ android {
     }
     buildTypes {
         release {
-            // Küçültme kapalı: uygulama bir WebView, kod boyutunu JS belirler. Capacitor eklentileri yansımayla
-            // (annotation) yüklenir, R8 kuralı eksik kalırsa yalnız cihazda görülen çökme olur. Kazanç küçük, risk büyük.
-            minifyEnabled = false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 açık (2026-12-04): Google Play "DEX kodu optimizasyonu" ölçütü küçültme, karartma ve
+            // optimizasyonun her birinde en az %25 ister; kapalıyken karartma %1 göründü. Eski kaygı (eklentiler
+            // yansımayla yüklenir) Capacitor 8'in kendi R8 kurallarıyla karşılanıyor (@capacitor/android consumer
+            // proguard: eklenti sınıfları, @PluginMethod ve annotation tipleri korunur). Kapatmayın: uyarı geri gelir.
+            // -optimize dosyası şart: eski proguard-android.txt -dontoptimize içerir, optimizasyon puanı düşer.
+            minifyEnabled = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     lint {
